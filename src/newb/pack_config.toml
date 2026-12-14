@@ -25,6 +25,14 @@ Source repository: https://github.com/devendrn/newb-x-mcbe
 Duskmire derivative source: https://github.com/queimimaro-coder/newb-x-mcbe
 '''
 
+# Subpacks are ordered left-to-right; the right-most profile is the default.
+[[subpack]]
+define = "DUSKMIRE_GRAPHICS_HIGH"
+materials = ["Actor", "ActorGlint", "ActorMultiTexture", "Clouds", "EndSky", "ItemInHandColor", "ItemInHandColorGlint", "ItemInHandTextured", "RenderChunk", "Sky", "Stars", "SunMoon", "Weather"]
+description = '''
+Gráficos altos
+'''
+
 [[subpack]]
 define = "DUSKMIRE_GRAPHICS_MEDIUM"
 materials = ["Actor", "ActorGlint", "ActorMultiTexture", "Clouds", "EndSky", "ItemInHandColor", "ItemInHandColorGlint", "ItemInHandTextured", "RenderChunk", "Sky", "Stars", "SunMoon", "Weather"]
@@ -33,8 +41,8 @@ Gráficos médios
 '''
 
 [[subpack]]
-define = "DUSKMIRE_GRAPHICS_HIGH"
+define = "DUSKMIRE_GRAPHICS_LOW"
 materials = ["Actor", "ActorGlint", "ActorMultiTexture", "Clouds", "EndSky", "ItemInHandColor", "ItemInHandColorGlint", "ItemInHandTextured", "RenderChunk", "Sky", "Stars", "SunMoon", "Weather"]
 description = '''
-Gráficos altos
+Gráficos baixos
 '''
