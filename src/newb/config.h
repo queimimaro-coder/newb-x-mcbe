@@ -149,13 +149,13 @@
 #define NL_CLOUD1_OPACITY 0.9              // 0.0 invisible ~ 1.0 opaque
 
 /* Rounded cloud settings */
-#define NL_CLOUD2_THICKNESS 2.1            // 0.5 slim ~ 5.0 fat
-#define NL_CLOUD2_RAIN_THICKNESS 2.5       // 0.5 slim ~ 5.0 fat
+#define NL_CLOUD2_THICKNESS 1.35           // thinner cloud layer
+#define NL_CLOUD2_RAIN_THICKNESS 1.75      // thinner clouds during rain
 #define NL_CLOUD2_STEPS 5                  // 3 low quality ~ 16 high quality
-#define NL_CLOUD2_OPACITY 0.68             // prevent the cloud layer from hiding the sky
+#define NL_CLOUD2_OPACITY 0.26             // translucent sky with clear gaps
 #define NL_CLOUD2_SCALE vec2(0.033, 0.033) // 0.003 large ~ 0.3 tiny
 #define NL_CLOUD2_SHAPE vec2(0.28, 0.22)   // rounder, softer cloud volumes
-#define NL_CLOUD2_DENSITY 6.0              // lower coverage; leave visible gaps in the cloud layer
+#define NL_CLOUD2_DENSITY 3.8              // sparse coverage to avoid a continuous cloud ceiling
 #define NL_CLOUD2_VELOCITY 0.8             // 0.0 static ~ 4.0 very fast
 //#define NL_CLOUD2_LAYER2                      // [toggle] extra cloud layer
 #define NL_CLOUD2_LAYER2_OFFSET 143.0           // 30.0 near ~ 300.0 very high
@@ -231,7 +231,7 @@
   #define NL_TONEMAP_TYPE 4
   #undef NL_GAMMA
   #define NL_GAMMA 1.18
-  #define NL_EXPOSURE 1.35
+  #define NL_EXPOSURE 1.20
   #define NL_SATURATION 0.90
   #define NL_TINT
   #undef NL_TINT_LOW
@@ -253,13 +253,13 @@
   #undef NL_DAWN_EDGE_COL
   #define NL_DAWN_EDGE_COL vec3(0.78,0.55,0.43)
   #undef NL_NIGHT_ZENITH_COL
-  #define NL_NIGHT_ZENITH_COL vec3(0.018,0.012,0.040)
+  #define NL_NIGHT_ZENITH_COL vec3(0.026,0.017,0.052)
   #undef NL_NIGHT_HORIZON_COL
-  #define NL_NIGHT_HORIZON_COL vec3(0.038,0.028,0.072)
+  #define NL_NIGHT_HORIZON_COL vec3(0.046,0.033,0.078)
   #undef NL_NIGHT_EDGE_COL
-  #define NL_NIGHT_EDGE_COL vec3(0.064,0.047,0.087)
+  #define NL_NIGHT_EDGE_COL vec3(0.073,0.053,0.098)
   #undef NL_NIGHT_MOONLIGHT_COL
-  #define NL_NIGHT_MOONLIGHT_COL vec3(0.075,0.045,0.14)
+  #define NL_NIGHT_MOONLIGHT_COL vec3(0.088,0.060,0.17)
   #undef NL_DAWN_SUNLIGHT_COL
   #define NL_DAWN_SUNLIGHT_COL vec3(1.0,0.62,0.42)
   #undef NL_NOON_SUNLIGHT_COL
@@ -317,39 +317,39 @@
   #undef NL_CLOUD2_STEPS
   #define NL_CLOUD2_STEPS 4
   #undef NL_CLOUD2_OPACITY
-  #define NL_CLOUD2_OPACITY 0.58
+  #define NL_CLOUD2_OPACITY 0.20
   #undef NL_CLOUD2_DENSITY
-  #define NL_CLOUD2_DENSITY 4.8
+  #define NL_CLOUD2_DENSITY 3.0
 #elif defined(DUSKMIRE_GRAPHICS_MEDIUM)
   #undef NL_CLOUD2_STEPS
   #define NL_CLOUD2_STEPS 5
   #undef NL_CLOUD2_OPACITY
-  #define NL_CLOUD2_OPACITY 0.66
+  #define NL_CLOUD2_OPACITY 0.24
   #undef NL_CLOUD2_DENSITY
-  #define NL_CLOUD2_DENSITY 5.7
+  #define NL_CLOUD2_DENSITY 3.6
 #elif defined(DUSKMIRE_GRAPHICS_HIGH)
   #undef NL_CLOUD2_STEPS
   #define NL_CLOUD2_STEPS 7
   #undef NL_CLOUD2_OPACITY
-  #define NL_CLOUD2_OPACITY 0.72
+  #define NL_CLOUD2_OPACITY 0.30
   #undef NL_CLOUD2_THICKNESS
-  #define NL_CLOUD2_THICKNESS 2.15
+  #define NL_CLOUD2_THICKNESS 1.45
   #undef NL_CLOUD2_RAIN_THICKNESS
-  #define NL_CLOUD2_RAIN_THICKNESS 2.8
+  #define NL_CLOUD2_RAIN_THICKNESS 1.90
   #undef NL_CLOUD2_SCALE
   #define NL_CLOUD2_SCALE vec2(0.036, 0.036)
   #undef NL_CLOUD2_DENSITY
-  #define NL_CLOUD2_DENSITY 6.5
+  #define NL_CLOUD2_DENSITY 4.2
 #endif
 
 #ifdef DUSKMIRE_GODRAYS
-  #define NL_GODRAY 0.28
+  #define NL_GODRAY 0.18
   #ifdef DUSKMIRE_GRAPHICS_MEDIUM
     #undef NL_GODRAY
-    #define NL_GODRAY 0.48
+    #define NL_GODRAY 0.30
   #elif defined(DUSKMIRE_GRAPHICS_HIGH)
     #undef NL_GODRAY
-    #define NL_GODRAY 0.72
+    #define NL_GODRAY 0.48
   #endif
 #endif
 
