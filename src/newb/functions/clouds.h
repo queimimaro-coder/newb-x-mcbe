@@ -103,9 +103,12 @@ vec4 renderCloudsRounded(
 float cloudsNoiseVr(vec2 p, float t) {
   float n = fastVoronoi2(p + t, 1.8);
   n *= fastVoronoi2(3.0*p + t, 1.5);
-  n *= fastVoronoi2(9.0*p + t, 0.4);
-  n *= fastVoronoi2(27.0*p + t, 0.1);
-  //n *= fastVoronoi2(82.0*pos + t, 0.02); // more quality
+  #if defined(DUSKMIRE_GRAPHICS_MEDIUM) || defined(DUSKMIRE_GRAPHICS_HIGH)
+    n *= fastVoronoi2(9.0*p + t, 0.4);
+  #endif
+  #ifdef DUSKMIRE_GRAPHICS_HIGH
+    n *= fastVoronoi2(27.0*p + t, 0.1);
+  #endif
   return n*n;
 }
 
