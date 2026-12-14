@@ -128,6 +128,49 @@ vec3 renderOverworldSky(nl_skycolor skyCol, nl_environment env, vec3 viewDir, bo
   return sky;
 }
 
+vec3 nlRenderCelestialDisc(
+  vec3 baseColor, vec3 rayDir, vec3 centerDir, float angularRadius,
+  vec3 tint, vec3 lightDir, bool emissive
+) {
+  float centerDot = clamp(dot(rayDir, centerDir), -1.0, 1.0);
+  vec3 tangent = rayDir - centerDir*centerDot;
+  float tangentLength = length(tangent);
+  float radial = tangentLength / max(sin(angularRadius), 0.0001);
+  float alpha = 1.0 - smoothstep(0.94, 1.02, radial);
+
+  if (alpha > 0.0) {
+    vec3 tangentDir = tangentLength > 0.00001 ? tangent/tangentLength : vec3(0.0, 0.0, 0.0);
+    float depth = sqrt(max(1.0-radial*radial, 0.0));
+    vec3 normal = normalize(-centerDir*depth + tangentDir*radial);
+    vec3 discColor;
+    if (emissive) {
+      discColor = tint*(0.82 + 0.18*depth);
+    } else {
+      float diffuse = max(dot(normal, lightDir), 0.0);
+      discColor = tint*(0.035 + 1.10*diffuse)*(0.72 + 0.28*depth);
+    }
+    baseColor = mix(baseColor, discColor, alpha);
+  }
+  return baseColor;
+}
+
+vec3 nlRenderCelestialBodies(vec3 color, nl_environment env, vec3 viewDir) {
+  if (env.underwater || env.nether || env.end) return color;
+
+  // Match the vertical direction convention used by nlRenderSky().
+  viewDir.y = -viewDir.y;
+  vec3 sunDir = normalize(env.sunDir);
+  vec3 moonDir = normalize(env.moonDir);
+
+  color = nlRenderCelestialDisc(color, viewDir, sunDir, 0.0047,
+    vec3(1.45, 1.03, 0.72), sunDir, true);
+  // Sunlight illuminates the moon from the sun's direction, producing natural phases.
+  color = nlRenderCelestialDisc(color, viewDir, moonDir, 0.0045,
+    vec3(0.57, 0.64, 0.75), sunDir, false);
+
+  return color;
+}
+
 vec3 renderEndSky(vec3 horizonCol, vec3 zenithCol, vec3 viewDir, float t) {
   t *= 0.1;
   float a = atan2(viewDir.x, viewDir.z);
