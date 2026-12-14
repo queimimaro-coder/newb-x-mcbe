@@ -53,7 +53,7 @@ def create_pack_manifest(config: dict) -> dict:
         'modules': [
             {
                 'type': 'resources',
-                'uuid': '900f3d8b-37b4-465f-8f56-941687e36c35',
+                'uuid': 'e0a3c1f4-7b9d-4c62-a8e5-3f2d1b6c9047',
                 'version': config['version']
             }
         ],
