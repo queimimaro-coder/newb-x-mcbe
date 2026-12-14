@@ -49,6 +49,9 @@ vec4 nlRefl(
       if (wPos.y < 0.0) {
         viewDir.y = -viewDir.y;
         wetRefl.rgb = nlRenderSky(skycol, env, viewDir, t, false);
+        #ifdef DUSKMIRE_CUSTOM_CELESTIAL
+          wetRefl.rgb = nlRenderCelestialBodies(wetRefl.rgb, env, viewDir);
+        #endif
 
         #ifdef NL_CLOUD_AURORA_REFLECTION
           vec4 cloudRefl = nlCloudAuroraReflection(skycol, env, viewDir, wPos, CAMERA_POS, t);
