@@ -2,7 +2,7 @@
 #define NL_CONFIG_H
 
 /*
-  NEWB SHADER MAIN CONFIG
+  DUSKMIRE SHADER MAIN CONFIG
   This part contains base configuration options for the shader.
 
   TOGGLES
@@ -27,9 +27,20 @@
   Remember to rebuild the shader after making changes.
 */
 
+/* Duskmire shader feature switches. These are compile-time flags. */
+#define DUSKMIRE_REALISTIC_CLOUDS
+#define DUSKMIRE_WATER_REFLECTIONS
+#define DUSKMIRE_GODRAYS
+#define DUSKMIRE_CUSTOM_CELESTIAL
+
+/* Root material set is the low graphics profile. */
+#if !defined(DUSKMIRE_GRAPHICS_MEDIUM) && !defined(DUSKMIRE_GRAPHICS_HIGH)
+  #define DUSKMIRE_GRAPHICS_LOW
+#endif
+
 /* Color correction */
 #define NL_TONEMAP_TYPE 3              // 1:Exponential, 2:Reinhard, 3:Extended Reinhard, 4:ACES
-#define NL_GAMMA 1.33                  // 0.3 low ~ 2.0 high
+#define NL_GAMMA 1.22                  // 0.3 low ~ 2.0 high
 //#define NL_EXPOSURE 1.3              // [toggle] 0.5 dark ~ 3.0 bright
 //#define NL_SATURATION 1.4            // [toggle] 0.0 grayscale ~ 4.0 super saturated
 //#define NL_TINT                      // [toggle] enable light/dark tone tinting
@@ -37,10 +48,10 @@
 #define NL_TINT_HIGH vec3(1.4,0.7,0.3) // color tint for light tone
 
 /* Lighting */
-#define NL_SUNLIGHT_INTENSITY   3.3  // 1.0 weak ~ 5.0 bright
+#define NL_SUNLIGHT_INTENSITY   3.0  // 1.0 weak ~ 5.0 bright
 #define NL_TORCHLIGHT_INTENSITY 1.0  // 0.5 weak ~ 3.0 bright
-#define NL_SHADOW_INTENSITY     0.7  // 0.0 no shadow ~ 1.0 strong shadow
-#define NL_MIN_LIGHTING_BOOST   1.5  // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
+#define NL_SHADOW_INTENSITY     0.82  // 0.0 no shadow ~ 1.0 strong shadow
+#define NL_MIN_LIGHTING_BOOST   1.35  // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
 //#define NL_BLINKING_TORCH  // [toggle] flickering light
 #define NL_CLOUD_SHADOW      // [toggle] cloud shadow (simple clouds only)
 
@@ -61,7 +72,7 @@
 
 /* Fog */
 #define NL_FOG 1.0                // [toggle] 0.1 subtle ~ 1.0 blend with sky completely
-#define NL_MIST_DENSITY 0.18      // 0.0 no mist ~ 1.0 misty
+#define NL_MIST_DENSITY 0.16      // 0.0 no mist ~ 1.0 misty
 #define NL_RAIN_MIST_OPACITY 0.12 // [toggle] 0.04 very subtle ~ 0.5 thick rain mist blow
 #define NL_CLOUDY_FOG 0.1         // [toggle] 0.0 subtle - 0.8 dense fog clouds
 
@@ -71,17 +82,17 @@
 #define NL_SKY_RAIN_MIX_FACTOR 0.9
 
 /* Sky colors - zenith=top, horizon=bottom */
-#define NL_DAWN_ZENITH_COL   vec3(0.1,0.4,0.7)
-#define NL_DAWN_HORIZON_COL  vec3(3.0,0.4,0.4)
-#define NL_DAWN_EDGE_COL     vec3(2.0,0.8,0.8)
-#define NL_DAY_ZENITH_COL    vec3(0.3,0.9,2.0)
-#define NL_DAY_HORIZON_COL   vec3(1.0,1.6,1.8)
-#define NL_DAY_EDGE_COL      vec3(1.44,1.56,1.62)
-#define NL_NIGHT_ZENITH_COL  vec3(0.008,0.048,0.08)
-#define NL_NIGHT_HORIZON_COL vec3(0.02,0.06,0.1)
-#define NL_NIGHT_EDGE_COL    vec3(0.04,0.08,0.1)
-#define NL_RAIN_ZENITH_COL   vec3(0.47,0.51,0.56)
-#define NL_RAIN_HORIZON_COL  vec3(0.6,0.6,0.6)
+#define NL_DAWN_ZENITH_COL   vec3(0.08,0.16,0.27)
+#define NL_DAWN_HORIZON_COL  vec3(0.78,0.31,0.19)
+#define NL_DAWN_EDGE_COL     vec3(1.12,0.52,0.30)
+#define NL_DAY_ZENITH_COL    vec3(0.18,0.33,0.48)
+#define NL_DAY_HORIZON_COL   vec3(0.55,0.61,0.64)
+#define NL_DAY_EDGE_COL      vec3(0.72,0.66,0.56)
+#define NL_NIGHT_ZENITH_COL  vec3(0.006,0.014,0.04)
+#define NL_NIGHT_HORIZON_COL vec3(0.02,0.035,0.065)
+#define NL_NIGHT_EDGE_COL    vec3(0.04,0.05,0.08)
+#define NL_RAIN_ZENITH_COL   vec3(0.20,0.25,0.30)
+#define NL_RAIN_HORIZON_COL  vec3(0.30,0.34,0.36)
 
 #define NL_END_ZENITH_COL    vec3(0.08,0.001,0.1)
 #define NL_END_HORIZON_COL   vec3(0.6,0.02,0.6)
@@ -107,12 +118,12 @@
 
 /* Water */
 #define NL_WATER_TRANSPARENCY 0.9 // 0.0 transparent ~ 1.0 normal
-#define NL_WATER_BUMP 0.09        // 0.001 plain ~ 0.2 bumpy water
-#define NL_WATER_WAVE_SPEED  0.8  // 0.2 calm ~ 2.0 turbulent
+#define NL_WATER_BUMP 0.045        // 0.001 plain ~ 0.2 bumpy water
+#define NL_WATER_WAVE_SPEED  0.55  // 0.2 calm ~ 2.0 turbulent
 #define NL_WATER_TEX_OPACITY 0.3  // 0.0 plain water ~ 1.0 vanilla water texture
 #define NL_WATER_WAVE             // [toggle] wave effect
 //#define NL_WATER_REFL_MASK      // [toggle] fake water reflection mask
-#define NL_WATER_TINT vec3(0.52,0.9,0.45)
+#define NL_WATER_TINT vec3(0.22,0.46,0.50)
 
 /* Underwater */
 #define NL_UNDERWATER_BRIGHTNESS 0.8         // 0.0 dark ~ 3.0 bright
@@ -122,7 +133,7 @@
 #define NL_UNDERWATER_TINT vec3(0.9,1.0,0.9) // fog tint color when underwater
 
 /* Cloud type */
-#define NL_CLOUD_TYPE 1 // 0:vanilla, 1:soft, 2:rounded, 3:realistic
+#define NL_CLOUD_TYPE 3 // Duskmire realistic clouds
 
 /* Vanilla cloud settings - make sure to remove clouds.png when using this */
 #define NL_CLOUD0_THICKNESS 2.1      // 0.5 slim ~ 8.0 fat
@@ -156,9 +167,9 @@
 #define NL_CLOUD2_LAYER2_VELOCITY 0.8           // 0.0 static ~ 4.0 very fast
 
 /* Realistic cloud settings */
-#define NL_CLOUD3_SCALE vec2(0.03, 0.03) // 0.003 large ~ 1.0 tiny
-#define NL_CLOUD3_SPEED 0.005            // 0.0 static ~ 4.0 fast moving
-#define NL_CLOUD3_SHADOW 0.9             // 0.1 subtle ~ 1.0 dark
+#define NL_CLOUD3_SCALE vec2(0.034, 0.034) // 0.003 large ~ 1.0 tiny
+#define NL_CLOUD3_SPEED 0.003            // 0.0 static ~ 4.0 fast moving
+#define NL_CLOUD3_SHADOW 0.65             // 0.1 subtle ~ 1.0 dark
 #define NL_CLOUD3_SHADOW_OFFSET 0.3      // 0.05 minimal ~ 1.0 large
 
 /* Aurora settings */
@@ -172,7 +183,7 @@
 #define NL_CLOUD_AURORA_REFLECTION // [toggle] simple clouds/aurora reflection
 
 /* Shooting star */
-#define NL_SHOOTING_STAR 1.0        // [toggle] 0.2 dim ~ 1.0 bright
+#define NL_SHOOTING_STAR 0.65        // [toggle] 0.2 dim ~ 1.0 bright
 #define NL_SHOOTING_STAR_PERIOD 6.0 // 0.4 fast ~ 12.0 slow (12 secs)
 #define NL_SHOOTING_STAR_DELAY 64.0 // 0.0 no delay ~ 100.0 long time (100 secs)
 
@@ -197,6 +208,38 @@
 
 /* Fake godrays during sunrise/sunset */
 //#define NL_GODRAY 0.3 // [toggle] 0.1 subtle ~ 0.8 strong
+
+/* Duskmire graphics profiles */
+#ifdef DUSKMIRE_GRAPHICS_MEDIUM
+  #undef NL_MIST_DENSITY
+  #define NL_MIST_DENSITY 0.22
+  #undef NL_WATER_BUMP
+  #define NL_WATER_BUMP 0.065
+  #undef NL_WATER_WAVE_SPEED
+  #define NL_WATER_WAVE_SPEED 0.70
+  #undef NL_CLOUD3_SHADOW
+  #define NL_CLOUD3_SHADOW 0.78
+#endif
+#ifdef DUSKMIRE_GRAPHICS_HIGH
+  #undef NL_MIST_DENSITY
+  #define NL_MIST_DENSITY 0.28
+  #undef NL_WATER_BUMP
+  #define NL_WATER_BUMP 0.085
+  #undef NL_WATER_WAVE_SPEED
+  #define NL_WATER_WAVE_SPEED 0.85
+  #undef NL_CLOUD3_SHADOW
+  #define NL_CLOUD3_SHADOW 0.90
+#endif
+#ifdef DUSKMIRE_GODRAYS
+  #define NL_GODRAY 0.18
+  #ifdef DUSKMIRE_GRAPHICS_MEDIUM
+    #undef NL_GODRAY
+    #define NL_GODRAY 0.27
+  #elif defined(DUSKMIRE_GRAPHICS_HIGH)
+    #undef NL_GODRAY
+    #define NL_GODRAY 0.36
+  #endif
+#endif
 
 /* Sky reflection */
 //#define NL_GROUND_REFL 0.4       // [toggle] 0.2 slightly reflective ~ 1.0 fully reflect sky
