@@ -192,7 +192,7 @@ def run(args):
             {
                 'folder_name': subpack_name,
                 'name': subpack['description'].rstrip(),
-                'memory_tier': 1
+                'memory_tier': subpack.get('memory_tier', 1)
             }
         )
 
