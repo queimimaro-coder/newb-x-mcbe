@@ -144,10 +144,15 @@ vec3 nlRenderCelestialDisc(
     vec3 normal = normalize(-centerDir*depth + tangentDir*radial);
     vec3 discColor;
     if (emissive) {
-      discColor = tint*(0.82 + 0.18*depth);
+      // Gentle limb darkening makes the sun read as a rounded sphere, not a flat sprite.
+      float limb = 0.62 + 0.38*depth;
+      float innerGlow = pow(max(1.0-radial, 0.0), 3.0);
+      discColor = tint*(limb + 0.06*innerGlow);
     } else {
+      // Directional sunlight creates a visible spherical terminator on the moon.
       float diffuse = max(dot(normal, lightDir), 0.0);
-      discColor = tint*(0.035 + 1.10*diffuse)*(0.72 + 0.28*depth);
+      float limb = 0.70 + 0.30*depth;
+      discColor = tint*(0.025 + 1.10*diffuse)*limb;
     }
     baseColor = mix(baseColor, discColor, alpha);
   }
@@ -162,11 +167,19 @@ vec3 nlRenderCelestialBodies(vec3 color, nl_environment env, vec3 viewDir) {
   vec3 sunDir = normalize(env.sunDir);
   vec3 moonDir = normalize(env.moonDir);
 
-  color = nlRenderCelestialDisc(color, viewDir, sunDir, 0.0047,
-    vec3(1.45, 1.03, 0.72), sunDir, true);
-  // Sunlight illuminates the moon from the sun's direction, producing natural phases.
-  color = nlRenderCelestialDisc(color, viewDir, moonDir, 0.0045,
-    vec3(0.57, 0.64, 0.75), sunDir, false);
+  #ifdef DUSKMIRE_GRAPHICS_HIGH
+    color = nlRenderCelestialDisc(color, viewDir, sunDir, 0.0047,
+      vec3(1.32, 1.18, 1.02), sunDir, true);
+    // A restrained violet-silver tint matches the high profile's night sky.
+    color = nlRenderCelestialDisc(color, viewDir, moonDir, 0.0045,
+      vec3(0.62, 0.53, 0.78), sunDir, false);
+  #else
+    color = nlRenderCelestialDisc(color, viewDir, sunDir, 0.0047,
+      vec3(1.45, 1.03, 0.72), sunDir, true);
+    // Sunlight illuminates the moon from the sun's direction, producing natural phases.
+    color = nlRenderCelestialDisc(color, viewDir, moonDir, 0.0045,
+      vec3(0.57, 0.64, 0.75), sunDir, false);
+  #endif
 
   return color;
 }
