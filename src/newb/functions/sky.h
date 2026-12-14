@@ -144,15 +144,18 @@ vec3 nlRenderCelestialDisc(
     vec3 normal = normalize(-centerDir*depth + tangentDir*radial);
     vec3 discColor;
     if (emissive) {
-      // Gentle limb darkening makes the sun read as a rounded sphere, not a flat sprite.
-      float limb = 0.62 + 0.38*depth;
-      float innerGlow = pow(max(1.0-radial, 0.0), 3.0);
-      discColor = tint*(limb + 0.06*innerGlow);
+      // A fixed off-axis key light gives the sun a clear spherical highlight and limb.
+      vec3 keyDir = normalize(-centerDir + 0.72*normalize(vec3(-0.48, 0.36, 0.68)));
+      float diffuse = max(dot(normal, keyDir), 0.0);
+      float limb = 0.20 + 0.80*pow(max(depth, 0.0), 0.62);
+      float innerGlow = 0.08*pow(max(1.0-radial, 0.0), 5.0);
+      discColor = tint*(0.22 + 0.88*diffuse)*limb + tint*innerGlow;
     } else {
-      // Directional sunlight creates a visible spherical terminator on the moon.
+      // Stronger directional terminator and limb shading make the moon read as a sphere.
       float diffuse = max(dot(normal, lightDir), 0.0);
-      float limb = 0.70 + 0.30*depth;
-      discColor = tint*(0.025 + 1.10*diffuse)*limb;
+      float limb = 0.56 + 0.44*sqrt(max(depth, 0.0));
+      float surfaceShade = 0.94 + 0.06*sin(31.0*normal.x + 4.0*normal.z)*sin(25.0*normal.y);
+      discColor = tint*(0.035 + 1.28*diffuse)*limb*surfaceShade;
     }
     baseColor = mix(baseColor, discColor, alpha);
   }
