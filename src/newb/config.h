@@ -152,9 +152,10 @@
 #define NL_CLOUD2_THICKNESS 2.1            // 0.5 slim ~ 5.0 fat
 #define NL_CLOUD2_RAIN_THICKNESS 2.5       // 0.5 slim ~ 5.0 fat
 #define NL_CLOUD2_STEPS 5                  // 3 low quality ~ 16 high quality
+#define NL_CLOUD2_OPACITY 0.68             // prevent the cloud layer from hiding the sky
 #define NL_CLOUD2_SCALE vec2(0.033, 0.033) // 0.003 large ~ 0.3 tiny
-#define NL_CLOUD2_SHAPE vec2(0.5, 0.4)     // 0.0 round ~ 1.0 box vec2(horizontal shape, vertical shape)
-#define NL_CLOUD2_DENSITY 25.0             // 1.0 blurry ~ 100.0 sharp
+#define NL_CLOUD2_SHAPE vec2(0.28, 0.22)   // rounder, softer cloud volumes
+#define NL_CLOUD2_DENSITY 6.0              // lower coverage; leave visible gaps in the cloud layer
 #define NL_CLOUD2_VELOCITY 0.8             // 0.0 static ~ 4.0 very fast
 //#define NL_CLOUD2_LAYER2                      // [toggle] extra cloud layer
 #define NL_CLOUD2_LAYER2_OFFSET 143.0           // 30.0 near ~ 300.0 very high
@@ -315,30 +316,40 @@
 #ifdef DUSKMIRE_GRAPHICS_LOW
   #undef NL_CLOUD2_STEPS
   #define NL_CLOUD2_STEPS 4
+  #undef NL_CLOUD2_OPACITY
+  #define NL_CLOUD2_OPACITY 0.58
+  #undef NL_CLOUD2_DENSITY
+  #define NL_CLOUD2_DENSITY 4.8
 #elif defined(DUSKMIRE_GRAPHICS_MEDIUM)
   #undef NL_CLOUD2_STEPS
   #define NL_CLOUD2_STEPS 5
+  #undef NL_CLOUD2_OPACITY
+  #define NL_CLOUD2_OPACITY 0.66
+  #undef NL_CLOUD2_DENSITY
+  #define NL_CLOUD2_DENSITY 5.7
 #elif defined(DUSKMIRE_GRAPHICS_HIGH)
   #undef NL_CLOUD2_STEPS
   #define NL_CLOUD2_STEPS 7
+  #undef NL_CLOUD2_OPACITY
+  #define NL_CLOUD2_OPACITY 0.72
   #undef NL_CLOUD2_THICKNESS
-  #define NL_CLOUD2_THICKNESS 2.3
+  #define NL_CLOUD2_THICKNESS 2.15
   #undef NL_CLOUD2_RAIN_THICKNESS
-  #define NL_CLOUD2_RAIN_THICKNESS 3.0
+  #define NL_CLOUD2_RAIN_THICKNESS 2.8
   #undef NL_CLOUD2_SCALE
   #define NL_CLOUD2_SCALE vec2(0.036, 0.036)
   #undef NL_CLOUD2_DENSITY
-  #define NL_CLOUD2_DENSITY 28.0
+  #define NL_CLOUD2_DENSITY 6.5
 #endif
 
 #ifdef DUSKMIRE_GODRAYS
-  #define NL_GODRAY 0.12
+  #define NL_GODRAY 0.28
   #ifdef DUSKMIRE_GRAPHICS_MEDIUM
     #undef NL_GODRAY
-    #define NL_GODRAY 0.20
+    #define NL_GODRAY 0.48
   #elif defined(DUSKMIRE_GRAPHICS_HIGH)
     #undef NL_GODRAY
-    #define NL_GODRAY 0.28
+    #define NL_GODRAY 0.72
   #endif
 #endif
 
