@@ -118,7 +118,9 @@ void main() {
   fogColor.rgb = nlRenderSky(skycol, env, viewDir, t, true);
   fogColor.a = nlRenderFogFade(relativeDist, FogColor.rgb, FogAndDistanceControl.xy);
   #if defined(NL_GODRAY) && defined(NL_FOG)
-    fogColor.a = mix(fogColor.a, 1.0, min(NL_GODRAY*nlRenderGodRayIntensity(cPos, worldPos, t, uv1, relativeDist, FogColor.rgb), 1.0));
+    float rayAmount = min(NL_GODRAY*nlRenderGodRayIntensity(cPos, worldPos, t, uv1, relativeDist, FogColor.rgb, env.dayFactor), 0.65);
+    fogColor.rgb *= mix(vec3_splat(1.0), nlGodRayBiomeTint(FogColor.rgb), 0.65*rayAmount);
+    fogColor.a = mix(fogColor.a, 1.0, rayAmount);
   #endif
 
   if (env.nether) {
