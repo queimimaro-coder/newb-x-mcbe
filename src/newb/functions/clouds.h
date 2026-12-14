@@ -105,9 +105,10 @@ float cloudsNoiseVr(vec2 p, float t) {
   n *= fastVoronoi2(3.0*p + t, 1.5);
   #if defined(DUSKMIRE_GRAPHICS_MEDIUM) || defined(DUSKMIRE_GRAPHICS_HIGH)
     n *= fastVoronoi2(9.0*p + t, 0.4);
+    n *= fastVoronoi2(27.0*p + t, 0.1);
   #endif
   #ifdef DUSKMIRE_GRAPHICS_HIGH
-    n *= fastVoronoi2(27.0*p + t, 0.1);
+    n *= fastVoronoi2(81.0*p + t, 0.025);
   #endif
   return n*n;
 }
