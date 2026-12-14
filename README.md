@@ -130,13 +130,15 @@ options:
 
 <br>
 
-## Duskmire configuration
+## Duskmire graphics profiles
 
-- The default material set is **Gráficos baixos**.
-- The pack's subpack selector provides **Gráficos médios** and **Gráficos altos**. These profiles change cloud detail, mist density, water movement and god-ray intensity.
-- Cloud rendering, water reflections and god rays are controlled by the compile-time flags `DUSKMIRE_REALISTIC_CLOUDS`, `DUSKMIRE_WATER_REFLECTIONS` and `DUSKMIRE_GODRAYS` in `src/newb/config.h`. Comment out a define and rebuild to disable its effect.
+- **Gráficos baixos** keeps the original lightweight Duskmire baseline unchanged.
+- **Gráficos médios** now uses the former high-profile cloud detail, mist, water movement, cloud shadows and god-ray strength.
+- **Gráficos altos** adds a Dark Souls Visuals-inspired cinematic look: ACES tone mapping, restrained saturation, warm dawn horizons, slate-colored daylight, deeper blue nights, stronger directional shadows, denser atmospheric mist, dark teal water and an extra cloud-detail octave.
 
-The three effects are not live ON/OFF controls in the Minecraft settings screen: this RenderDragon pipeline compiles GLSL into material binaries and does not connect these macros to Bedrock's Molang pack-settings controls. Quality levels are provided as separately compiled subpacks.
+The high profile recreates the visual direction using the existing legacy RenderDragon shader pipeline. It does **not** reproduce Vibrant Visuals-only PBR materials, true volumetric fog, or the original pack's per-biome lighting system. Those systems are not available through this non-Vibrant-Visuals material path.
+
+Cloud rendering, water reflections and god rays remain compile-time options in `src/newb/config.h`; they are not independent live ON/OFF switches in Minecraft's pack settings. Quality profiles are selected as compiled subpacks.
 
 The sun and moon use procedurally shaded spherical discs in the sky shader. They have a 3D-lit appearance, but are not separate world-space mesh objects.
 
