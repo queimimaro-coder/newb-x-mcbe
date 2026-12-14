@@ -130,6 +130,16 @@ options:
 
 <br>
 
+## Duskmire configuration
+
+- The default material set is **Gráficos baixos**.
+- The pack's subpack selector provides **Gráficos médios** and **Gráficos altos**. These profiles change cloud detail, mist density, water movement and god-ray intensity.
+- Cloud rendering, water reflections and god rays are controlled by the compile-time flags `DUSKMIRE_REALISTIC_CLOUDS`, `DUSKMIRE_WATER_REFLECTIONS` and `DUSKMIRE_GODRAYS` in `src/newb/config.h`. Comment out a define and rebuild to disable its effect.
+
+The three effects are not live ON/OFF controls in the Minecraft settings screen: this RenderDragon pipeline compiles GLSL into material binaries and does not connect these macros to Bedrock's Molang pack-settings controls. Quality levels are provided as separately compiled subpacks.
+
+The sun and moon use procedurally shaded spherical discs in the sky shader. They have a 3D-lit appearance, but are not separate world-space mesh objects.
+
 ## Development
 
 Clangd can be used to get code completion and error checks for source files inside include/newb. Fake bgfx header and clangd config are provided for the same.
