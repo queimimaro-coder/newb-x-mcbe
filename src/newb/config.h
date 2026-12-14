@@ -34,7 +34,7 @@
 #define DUSKMIRE_CUSTOM_CELESTIAL
 
 /* Root material set is the low graphics profile. */
-#if !defined(DUSKMIRE_GRAPHICS_MEDIUM) && !defined(DUSKMIRE_GRAPHICS_HIGH)
+#if !defined(DUSKMIRE_GRAPHICS_LOW) && !defined(DUSKMIRE_GRAPHICS_MEDIUM) && !defined(DUSKMIRE_GRAPHICS_HIGH)
   #define DUSKMIRE_GRAPHICS_LOW
 #endif
 
