@@ -39,23 +39,24 @@ vec4 nlWater(
   float cosR = dot(nrm, viewDir);
   viewDir = viewDir - 2.0*cosR*nrm ; // reflect(viewDir, nrm)
 
-  vec3 waterRefl = nlRenderSky(skycol, env, viewDir, t, false);
-
-  #if defined(NL_CLOUD_AURORA_REFLECTION)
-    if (viewDir.y < 0.0) {
-      vec4 cloudRefl = nlCloudAuroraReflection(skycol, env, viewDir, wPos, CAMERA_POS, t);
-      waterRefl = mix(waterRefl, cloudRefl.rgb, cloudRefl.a);
+  vec3 waterRefl = vec3(0.0);
+  #ifdef DUSKMIRE_WATER_REFLECTIONS
+    waterRefl = nlRenderSky(skycol, env, viewDir, t, false);
+    #ifdef DUSKMIRE_CUSTOM_CELESTIAL
+      waterRefl = nlRenderCelestialBodies(waterRefl, env, viewDir);
+    #endif
+    #if defined(NL_CLOUD_AURORA_REFLECTION)
+      if (viewDir.y < 0.0) {
+        vec4 cloudRefl = nlCloudAuroraReflection(skycol, env, viewDir, wPos, CAMERA_POS, t);
+        waterRefl = mix(waterRefl, cloudRefl.rgb, cloudRefl.a);
+      }
+    #endif
+    float tc = 0.5+0.5*sin(16.0*viewDir.x)*sin(16.0*viewDir.z);
+    waterRefl += torchColor*NL_TORCHLIGHT_INTENSITY*lit.x*tc*tc;
+    if (!env.end) {
+      waterRefl *= 0.05 + lit.y*1.14;
     }
   #endif
-
-  // torch light reflection
-  float tc = 0.5+0.5*sin(16.0*viewDir.x)*sin(16.0*viewDir.z);
-  waterRefl += torchColor*NL_TORCHLIGHT_INTENSITY*lit.x*tc*tc;
-
-  // mask sky reflection under shade
-  if (!env.end) {
-    waterRefl *= 0.05 + lit.y*1.14;
-  }
 
   #ifdef NL_WATER_REFL_MASK
     float mask = 0.05+0.05*sin(viewDir.x*12.0)*sin(viewDir.z*6.0);
