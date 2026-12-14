@@ -1,5 +1,5 @@
 name = "Duskmire"
-version = [0, 1, 1]
+version = [0, 1, 2]
 min_supported_mc_version = [1, 26, 60]
 description = '''
 §c%w
