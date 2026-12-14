@@ -162,6 +162,35 @@ vec3 nlRenderCelestialDisc(
   return baseColor;
 }
 
+vec3 nlRenderCelestialCube(vec3 baseColor, vec3 rayDir, vec3 centerDir, float angularRadius, vec3 tint) {
+  float centerDot = clamp(dot(rayDir, centerDir), -1.0, 1.0);
+  vec3 tangent = rayDir - centerDir*centerDot;
+
+  vec3 referenceUp = abs(centerDir.y) < 0.95 ? vec3(0.0, 1.0, 0.0) : vec3(0.0, 0.0, 1.0);
+  vec3 right = normalize(cross(centerDir, referenceUp));
+  vec3 up = normalize(cross(right, centerDir));
+  float scale = max(sin(angularRadius), 0.0001);
+  vec2 p = vec2(dot(tangent, right), dot(tangent, up))/scale;
+
+  // Square front face plus a short, offset rear face to fake a chunky 3D block.
+  float frontEdge = max(abs(p.x), abs(p.y));
+  float front = 1.0 - smoothstep(0.985, 1.015, frontEdge);
+  vec2 extrusion = vec2(0.24, -0.20);
+  vec2 rearP = p - extrusion;
+  float rearEdge = max(abs(rearP.x), abs(rearP.y));
+  float rear = 1.0 - smoothstep(0.985, 1.015, rearEdge);
+  float sides = rear*(1.0-front);
+
+  // Pixel-like face shading: one bright face and darker right/bottom bevels.
+  float faceLight = clamp(0.76 - 0.16*p.x + 0.13*p.y, 0.42, 0.98);
+  float panel = step(0.0, p.x)*step(0.0, -p.y);
+  vec3 frontColor = tint*faceLight*(1.0 - 0.08*panel);
+  vec3 sideColor = tint*vec3(0.58, 0.34, 0.16);
+  baseColor = mix(baseColor, sideColor, sides);
+  baseColor = mix(baseColor, frontColor, front);
+  return baseColor;
+}
+
 vec3 nlRenderCelestialBodies(vec3 color, nl_environment env, vec3 viewDir) {
   if (env.underwater || env.nether || env.end) return color;
 
@@ -170,18 +199,17 @@ vec3 nlRenderCelestialBodies(vec3 color, nl_environment env, vec3 viewDir) {
   vec3 sunDir = normalize(env.sunDir);
   vec3 moonDir = normalize(env.moonDir);
 
+  // Use a square extruded sun at approximately the normal vanilla angular size.
+  color = nlRenderCelestialCube(color, viewDir, sunDir, 0.0090,
+    vec3(1.18, 0.86, 0.44));
+
   #ifdef DUSKMIRE_GRAPHICS_HIGH
-    color = nlRenderCelestialDisc(color, viewDir, sunDir, 0.0047,
-      vec3(1.32, 1.18, 1.02), sunDir, true);
-    // A restrained violet-silver tint matches the high profile's night sky.
-    color = nlRenderCelestialDisc(color, viewDir, moonDir, 0.0045,
-      vec3(0.62, 0.53, 0.78), sunDir, false);
+    // Muted violet-silver light, still directionally shaded like a sphere.
+    color = nlRenderCelestialDisc(color, viewDir, moonDir, 0.0050,
+      vec3(0.66, 0.56, 0.82), sunDir, false);
   #else
-    color = nlRenderCelestialDisc(color, viewDir, sunDir, 0.0047,
-      vec3(1.45, 1.03, 0.72), sunDir, true);
-    // Sunlight illuminates the moon from the sun's direction, producing natural phases.
-    color = nlRenderCelestialDisc(color, viewDir, moonDir, 0.0045,
-      vec3(0.57, 0.64, 0.75), sunDir, false);
+    color = nlRenderCelestialDisc(color, viewDir, moonDir, 0.0050,
+      vec3(0.60, 0.62, 0.76), sunDir, false);
   #endif
 
   return color;
