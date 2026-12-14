@@ -94,9 +94,14 @@ vec4 renderCloudsRounded(
     d.y = 1.0 - d.y;
   }
 
-  vec4 col = vec4(zenithCol + horizonCol, d.x);
-  col.rgb += dot(col.rgb, vec3(0.3,0.4,0.3))*d.y*d.y;
-  col.rgb *= 1.0 - 0.8*rain;
+  // Shade the cloud body between the horizon and zenith palette instead of
+  // adding both colors (which can clip to white in the high graphics profile).
+  float verticalLight = clamp(0.22 + 0.68*d.y, 0.0, 1.0);
+  vec3 cloudBase = mix(horizonCol*0.76, zenithCol*0.88, verticalLight);
+  float selfShade = 0.62 + 0.38*d.y;
+  vec4 col = vec4(cloudBase*selfShade, clamp(d.x, 0.0, 1.0));
+  col.rgb += vec3(0.045, 0.040, 0.032)*d.y*d.y;
+  col.rgb *= 1.0 - 0.58*rain;
   return col;
 }
 
