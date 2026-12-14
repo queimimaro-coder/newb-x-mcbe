@@ -1,0 +1,45 @@
+name: Duskmire Android Build
+
+on:
+  push:
+    branches:
+      - duskmire-development
+    paths:
+      - 'src/**'
+      - 'assets/**'
+      - 'tool/**'
+      - 'requirements.txt'
+      - 'build.sh'
+      - '.github/workflows/duskmire-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          cache: 'pip'
+      - uses: actions/cache@v6
+        with:
+          key: duskmire-env-linux-lazurite-0.12.0
+          path: |
+            ${{ github.workspace }}/tool/data
+      - name: Install build dependencies
+        run: pip install -r requirements.txt
+      - name: Prepare Lazurite and shader compiler
+        run: ./build.sh setup
+      - name: Compile Android RenderDragon materials and pack
+        run: ./build.sh pack -p android
+      - name: Upload Duskmire mcpack
+        uses: actions/upload-artifact@v4
+        with:
+          name: Duskmire-Android-${{ github.run_number }}
+          path: build/*.mcpack
+          if-no-files-found: error
+          retention-days: 14
