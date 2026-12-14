@@ -140,7 +140,11 @@ Clouds are rendered on Minecraft's **vanilla cloud mesh** with rounded volume sa
 
 The sun and moon are procedurally shaded as spherical discs with a stronger off-axis light, limb shading, and a visible lunar terminator. They are not separate world-space mesh objects.
 
-Sun shafts are radial, aligned to the sun, softened, and gated by the sky-light value so they weaken behind solid cover and can remain visible near open edges. Their color response uses Minecraft's biome fog palette as a proxy. This is a screen-direction/vertex-lighting approximation, not true volumetric scattering: the legacy RenderChunk material path does not expose scene depth for a proper screen-space occlusion march.
+Sun shafts use the established Newb fog-godray function again. Its pattern is evaluated from world position, lightmap sky exposure, distance, and the fog color, so the beams fade under ceilings and around covered areas. This remains a fog-based approximation rather than a depth-buffer volumetric pass.
+
+The sun is now a square extruded block with a bright front face and shaded sides, at a larger, normal-looking sky size. The moon remains spherical with stronger directional shading and a restrained violet tint. The high profile is about 10% darker than the prior build.
+
+Clouds have lower coverage, thinner volume, and much lower alpha, with darker shading to avoid a continuous white cloud ceiling.
 
 The high profile recreates the visual direction using the existing legacy RenderDragon shader pipeline. It does **not** reproduce Vibrant Visuals-only PBR materials or true volumetric fog. Those systems are not available through this non-Vibrant-Visuals material path.
 
