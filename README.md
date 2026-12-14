@@ -136,9 +136,11 @@ options:
 - **Gráficos médios** uses 5 cloud steps and the former high-profile water and mist detail.
 - **Gráficos altos** uses 7 cloud steps, a +35% exposure setting before ACES tone mapping, more readable shadows, less orange grading, slate daylight and a subtle violet night sky/moon.
 
-Clouds are now rendered over Minecraft's **vanilla cloud mesh** using rounded volumetric-style shading. The shader no longer draws its realistic cloud layer as a full-screen sky overlay, which should reduce interference with the custom sun and moon discs. The sun and moon are procedurally shaded with spherical gradients; they are not separate world-space mesh objects.
+Clouds are rendered on Minecraft's **vanilla cloud mesh** with rounded volume sampling, lower coverage, shaded sky-derived colors, and capped alpha so the sky and celestial discs remain visible through thin cloud areas. Quality profiles use 4, 5, and 7 ray-march steps.
 
-Sun rays are softened, limited to daytime, and faded according to the sky-light value so they weaken when the view is sheltered. Their tint and intensity respond smoothly to Minecraft's biome fog color as a practical biome-dependent proxy; this is not a hard-coded biome-ID lighting table or a physically accurate volumetric light simulation.
+The sun and moon are procedurally shaded as spherical discs with a stronger off-axis light, limb shading, and a visible lunar terminator. They are not separate world-space mesh objects.
+
+Sun shafts are radial, aligned to the sun, softened, and gated by the sky-light value so they weaken behind solid cover and can remain visible near open edges. Their color response uses Minecraft's biome fog palette as a proxy. This is a screen-direction/vertex-lighting approximation, not true volumetric scattering: the legacy RenderChunk material path does not expose scene depth for a proper screen-space occlusion march.
 
 The high profile recreates the visual direction using the existing legacy RenderDragon shader pipeline. It does **not** reproduce Vibrant Visuals-only PBR materials or true volumetric fog. Those systems are not available through this non-Vibrant-Visuals material path.
 
