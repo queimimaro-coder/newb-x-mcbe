@@ -132,15 +132,17 @@ options:
 
 ## Duskmire graphics profiles
 
-- **Gráficos baixos** keeps the original lightweight Duskmire baseline unchanged.
-- **Gráficos médios** now uses the former high-profile cloud detail, mist, water movement, cloud shadows and god-ray strength.
-- **Gráficos altos** adds a Dark Souls Visuals-inspired cinematic look: ACES tone mapping, restrained saturation, warm dawn horizons, slate-colored daylight, deeper blue nights, stronger directional shadows, denser atmospheric mist, dark teal water and an extra cloud-detail octave.
+- **Gráficos baixos** uses the lightest cloud ray-march profile (4 steps).
+- **Gráficos médios** uses 5 cloud steps and the former high-profile water and mist detail.
+- **Gráficos altos** uses 7 cloud steps, a +35% exposure setting before ACES tone mapping, more readable shadows, less orange grading, slate daylight and a subtle violet night sky/moon.
 
-The high profile recreates the visual direction using the existing legacy RenderDragon shader pipeline. It does **not** reproduce Vibrant Visuals-only PBR materials, true volumetric fog, or the original pack's per-biome lighting system. Those systems are not available through this non-Vibrant-Visuals material path.
+Clouds are now rendered over Minecraft's **vanilla cloud mesh** using rounded volumetric-style shading. The shader no longer draws its realistic cloud layer as a full-screen sky overlay, which should reduce interference with the custom sun and moon discs. The sun and moon are procedurally shaded with spherical gradients; they are not separate world-space mesh objects.
+
+Sun rays are softened, limited to daytime, and faded according to the sky-light value so they weaken when the view is sheltered. Their tint and intensity respond smoothly to Minecraft's biome fog color as a practical biome-dependent proxy; this is not a hard-coded biome-ID lighting table or a physically accurate volumetric light simulation.
+
+The high profile recreates the visual direction using the existing legacy RenderDragon shader pipeline. It does **not** reproduce Vibrant Visuals-only PBR materials or true volumetric fog. Those systems are not available through this non-Vibrant-Visuals material path.
 
 Cloud rendering, water reflections and god rays remain compile-time options in `src/newb/config.h`; they are not independent live ON/OFF switches in Minecraft's pack settings. Quality profiles are selected as compiled subpacks.
-
-The sun and moon use procedurally shaded spherical discs in the sky shader. They have a 3D-lit appearance, but are not separate world-space mesh objects.
 
 ## Development
 
