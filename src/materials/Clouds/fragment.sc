@@ -38,7 +38,7 @@ void main() {
         color += renderAurora(cloudPos, v_color2.a, v_color1.a, v_dayFactor)*(1.0-0.95*color.a);
       #endif
 
-      color.a = min(color.a*NL_CLOUD2_OPACITY, 0.76);
+      color.a = min(color.a*NL_CLOUD2_OPACITY, 0.34);
       color.a *= v_color0.a;
     #else
       vDir.xz *= 0.3 + v_color0.w; // height parallax
