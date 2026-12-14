@@ -133,7 +133,7 @@
 #define NL_UNDERWATER_TINT vec3(0.9,1.0,0.9) // fog tint color when underwater
 
 /* Cloud type */
-#define NL_CLOUD_TYPE 3 // Duskmire realistic clouds
+#define NL_CLOUD_TYPE 2 // Rounded volumetric clouds rendered on Minecraft's vanilla cloud mesh
 
 /* Vanilla cloud settings - make sure to remove clouds.png when using this */
 #define NL_CLOUD0_THICKNESS 2.1      // 0.5 slim ~ 8.0 fat
@@ -225,56 +225,67 @@
 #endif
 
 #ifdef DUSKMIRE_GRAPHICS_HIGH
-  /* Filmic contrast and restrained saturation. */
+  /* Filmic contrast, +35% exposure, clearer shadows and less orange grading. */
   #undef NL_TONEMAP_TYPE
   #define NL_TONEMAP_TYPE 4
   #undef NL_GAMMA
-  #define NL_GAMMA 1.10
-  #define NL_SATURATION 0.84
+  #define NL_GAMMA 1.18
+  #define NL_EXPOSURE 1.35
+  #define NL_SATURATION 0.90
   #define NL_TINT
+  #undef NL_TINT_LOW
+  #define NL_TINT_LOW vec3(0.55,0.62,0.90)
+  #undef NL_TINT_HIGH
+  #define NL_TINT_HIGH vec3(1.05,1.01,0.96)
 
-  /* Dark Souls-inspired slate skies, warm horizons and deep nights. */
+  /* Dark Souls-inspired slate skies, muted dawns and subtle violet nights. */
   #undef NL_DAY_ZENITH_COL
-  #define NL_DAY_ZENITH_COL vec3(0.15,0.15,0.14)
+  #define NL_DAY_ZENITH_COL vec3(0.24,0.29,0.34)
   #undef NL_DAY_HORIZON_COL
-  #define NL_DAY_HORIZON_COL vec3(0.31,0.28,0.23)
+  #define NL_DAY_HORIZON_COL vec3(0.43,0.45,0.47)
   #undef NL_DAY_EDGE_COL
-  #define NL_DAY_EDGE_COL vec3(0.50,0.36,0.23)
+  #define NL_DAY_EDGE_COL vec3(0.60,0.53,0.44)
   #undef NL_DAWN_ZENITH_COL
-  #define NL_DAWN_ZENITH_COL vec3(0.08,0.10,0.16)
+  #define NL_DAWN_ZENITH_COL vec3(0.10,0.13,0.19)
   #undef NL_DAWN_HORIZON_COL
-  #define NL_DAWN_HORIZON_COL vec3(0.58,0.29,0.15)
+  #define NL_DAWN_HORIZON_COL vec3(0.56,0.38,0.34)
   #undef NL_DAWN_EDGE_COL
-  #define NL_DAWN_EDGE_COL vec3(0.88,0.43,0.20)
+  #define NL_DAWN_EDGE_COL vec3(0.78,0.55,0.43)
   #undef NL_NIGHT_ZENITH_COL
-  #define NL_NIGHT_ZENITH_COL vec3(0.005,0.009,0.025)
+  #define NL_NIGHT_ZENITH_COL vec3(0.018,0.012,0.040)
   #undef NL_NIGHT_HORIZON_COL
-  #define NL_NIGHT_HORIZON_COL vec3(0.018,0.030,0.065)
+  #define NL_NIGHT_HORIZON_COL vec3(0.038,0.028,0.072)
   #undef NL_NIGHT_EDGE_COL
-  #define NL_NIGHT_EDGE_COL vec3(0.035,0.040,0.065)
+  #define NL_NIGHT_EDGE_COL vec3(0.064,0.047,0.087)
+  #undef NL_NIGHT_MOONLIGHT_COL
+  #define NL_NIGHT_MOONLIGHT_COL vec3(0.075,0.045,0.14)
+  #undef NL_DAWN_SUNLIGHT_COL
+  #define NL_DAWN_SUNLIGHT_COL vec3(1.0,0.62,0.42)
+  #undef NL_NOON_SUNLIGHT_COL
+  #define NL_NOON_SUNLIGHT_COL vec3(1.0,0.90,0.82)
   #undef NL_RAIN_ZENITH_COL
-  #define NL_RAIN_ZENITH_COL vec3(0.10,0.13,0.17)
+  #define NL_RAIN_ZENITH_COL vec3(0.14,0.18,0.21)
   #undef NL_RAIN_HORIZON_COL
-  #define NL_RAIN_HORIZON_COL vec3(0.18,0.20,0.21)
+  #define NL_RAIN_HORIZON_COL vec3(0.26,0.30,0.34)
   #undef NL_RAINBOW
 
-  /* Lower ambient fill, stronger directional light and heavier shadows. */
+  /* Brighter ambient fill, with shadows that remain readable. */
   #undef NL_SUNLIGHT_INTENSITY
   #define NL_SUNLIGHT_INTENSITY 3.2
   #undef NL_SHADOW_INTENSITY
-  #define NL_SHADOW_INTENSITY 0.90
+  #define NL_SHADOW_INTENSITY 0.84
   #undef NL_MIN_LIGHTING_BOOST
-  #define NL_MIN_LIGHTING_BOOST 1.05
+  #define NL_MIN_LIGHTING_BOOST 1.20
   #undef NL_TORCHLIGHT_INTENSITY
   #define NL_TORCHLIGHT_INTENSITY 1.15
 
-  /* Denser atmospheric perspective and rain haze. */
+  /* Atmospheric perspective without burying the scene in dark haze. */
   #undef NL_MIST_DENSITY
-  #define NL_MIST_DENSITY 0.38
+  #define NL_MIST_DENSITY 0.32
   #undef NL_RAIN_MIST_OPACITY
-  #define NL_RAIN_MIST_OPACITY 0.18
+  #define NL_RAIN_MIST_OPACITY 0.14
   #undef NL_CLOUDY_FOG
-  #define NL_CLOUDY_FOG 0.20
+  #define NL_CLOUDY_FOG 0.16
 
   /* Dark slate-teal water with more defined surface movement. */
   #undef NL_WATER_TINT
@@ -288,25 +299,46 @@
   #undef NL_WATER_WAVE_SPEED
   #define NL_WATER_WAVE_SPEED 0.92
 
-  /* More detailed cloud shading. */
+  /* Preserve cloud definition without overly dark cloud shadows. */
   #undef NL_CLOUD3_SCALE
   #define NL_CLOUD3_SCALE vec2(0.038,0.038)
   #undef NL_CLOUD3_SPEED
   #define NL_CLOUD3_SPEED 0.0025
   #undef NL_CLOUD3_SHADOW
-  #define NL_CLOUD3_SHADOW 0.96
+  #define NL_CLOUD3_SHADOW 0.90
   #undef NL_CLOUD3_SHADOW_OFFSET
   #define NL_CLOUD3_SHADOW_OFFSET 0.38
 #endif
 
+/* Rounded cloud quality uses the original Minecraft cloud mesh.
+   Lower quality reduces ray-march steps; high adds extra definition. */
+#ifdef DUSKMIRE_GRAPHICS_LOW
+  #undef NL_CLOUD2_STEPS
+  #define NL_CLOUD2_STEPS 4
+#elif defined(DUSKMIRE_GRAPHICS_MEDIUM)
+  #undef NL_CLOUD2_STEPS
+  #define NL_CLOUD2_STEPS 5
+#elif defined(DUSKMIRE_GRAPHICS_HIGH)
+  #undef NL_CLOUD2_STEPS
+  #define NL_CLOUD2_STEPS 7
+  #undef NL_CLOUD2_THICKNESS
+  #define NL_CLOUD2_THICKNESS 2.3
+  #undef NL_CLOUD2_RAIN_THICKNESS
+  #define NL_CLOUD2_RAIN_THICKNESS 3.0
+  #undef NL_CLOUD2_SCALE
+  #define NL_CLOUD2_SCALE vec2(0.036, 0.036)
+  #undef NL_CLOUD2_DENSITY
+  #define NL_CLOUD2_DENSITY 28.0
+#endif
+
 #ifdef DUSKMIRE_GODRAYS
-  #define NL_GODRAY 0.18
+  #define NL_GODRAY 0.12
   #ifdef DUSKMIRE_GRAPHICS_MEDIUM
     #undef NL_GODRAY
-    #define NL_GODRAY 0.36
+    #define NL_GODRAY 0.20
   #elif defined(DUSKMIRE_GRAPHICS_HIGH)
     #undef NL_GODRAY
-    #define NL_GODRAY 0.48
+    #define NL_GODRAY 0.28
   #endif
 #endif
 
