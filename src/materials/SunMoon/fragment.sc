@@ -13,6 +13,10 @@ $input v_texcoord0
 
 void main() {
   #ifndef INSTANCING
+    #ifdef DUSKMIRE_CUSTOM_CELESTIAL
+      // Replaced by shaded procedural discs in the Sky material.
+      gl_FragColor = vec4(0.0);
+    #else
     vec4 color = texture2D(s_SunMoonTexture, v_texcoord0);
     color.rgb *= SunMoonColor.rgb;
     color.rgb *= 4.4*color.rgb;
@@ -20,6 +24,7 @@ void main() {
     color.a *= 1.0 - tr*tr;
     color.rgb = colorCorrection(color.rgb);
     gl_FragColor = color;
+    #endif
   #else
     gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
   #endif
